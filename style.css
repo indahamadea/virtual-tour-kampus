@@ -1,0 +1,1081 @@
+
+/* ===================================
+   1. PENGATURAN DASAR
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ===================================
+   2. NAVBAR
+=================================== */
+
+.navbar {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2 {
+    color: #164e63;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #0891b2;
+}
+
+
+/* ===================================
+   3. HERO SECTION
+=================================== */
+
+.hero {
+    min-height: 570px;
+    padding: 80px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: linear-gradient(
+        120deg,
+        #f0fdfa,
+        #e0f2fe
+    );
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #cffafe;
+    color: #0e7490;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    margin-top: 22px;
+    margin-bottom: 20px;
+    font-size: 52px;
+    line-height: 1.2;
+    color: #164e63;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #0891b2;
+}
+
+.hero-content p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 30px;
+    max-width: 520px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* ===================================
+   4. TOMBOL
+=================================== */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #0891b2;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #0e7490;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #164e63;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* ===================================
+   5. GAMBAR HERO
+=================================== */
+
+.hero-image {
+    width: 48%;
+    max-width: 520px;
+}
+
+.image-placeholder {
+    min-height: 340px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #164e63,
+        #0891b2,
+        #67e8f9
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 15px 35px rgba(8, 145, 178, 0.2);
+}
+
+.image-placeholder span {
+    font-size: 85px;
+    font-weight: bold;
+}
+
+.image-placeholder p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.image-placeholder small {
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+
+/* ===================================
+   6. INTRODUCTION SECTION
+=================================== */
+
+.introduction {
+    padding: 90px 7%;
+    background-color: #ffffff;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading span {
+    color: #0891b2;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    font-size: 34px;
+    color: #164e63;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* ===================================
+   7. FEATURE CARD
+=================================== */
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    padding: 35px 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background-color: #ffffff;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 15px;
+    background-color: #cffafe;
+    color: #0891b2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.feature-card h3 {
+    color: #164e63;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ===================================
+   8. CALL TO ACTION
+=================================== */
+
+.cta {
+    padding: 70px 20px;
+    background-color: #164e63;
+    text-align: center;
+    color: #ffffff;
+}
+
+.cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+
+/* ===================================
+   9. FOOTER
+=================================== */
+
+.footer {
+    padding: 22px;
+    background-color: #0f2938;
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* ===================================
+   10. RESPONSIVE DESIGN
+=================================== */
+
+@media screen and (max-width: 768px) {
+
+    .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .image-placeholder {
+        min-height: 260px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .cta h2 {
+        font-size: 26px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    .nav-menu {
+        gap: 10px;
+    }
+
+    .nav-menu a {
+        font-size: 13px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+}
+
+
+/* ===================================
+   11. HALAMAN DAFTAR LOKASI
+=================================== */
+
+.location-header {
+    padding: 70px 20px 45px;
+    text-align: center;
+    background: linear-gradient(120deg, #f0fdfa, #e0f2fe);
+}
+
+.location-header span {
+    color: #0891b2;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.location-header h1 {
+    color: #164e63;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.location-header p {
+    color: #64748b;
+    max-width: 650px;
+    margin: auto;
+    font-size: 15px;
+}
+
+.location-section {
+    padding: 55px 7% 80px;
+}
+
+.location-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.location-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.location-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+.location-image {
+    height: 210px;
+    position: relative;
+    background: #e0f2fe;
+    overflow: hidden;
+}
+
+.location-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.location-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    background: #ffffff;
+    color: #164e63;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.location-info {
+    padding: 22px;
+}
+
+.location-info h3 {
+    color: #164e63;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.location-info p {
+    color: #64748b;
+    font-size: 14px;
+    min-height: 65px;
+    margin-bottom: 20px;
+}
+
+.location-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #0891b2;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.location-button:hover {
+    background: #0e7490;
+}
+
+
+/* RESPONSIVE HALAMAN LOKASI */
+
+@media screen and (max-width: 900px) {
+    .location-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .location-container {
+        grid-template-columns: 1fr;
+    }
+
+    .location-header h1 {
+        font-size: 29px;
+    }
+
+    .location-section {
+        padding: 40px 6%;
+    }
+}
+
+
+/* ===================================
+   12. HALAMAN VIRTUAL TOUR
+=================================== */
+
+.tour-header {
+    padding: 55px 20px 35px;
+    text-align: center;
+    background: linear-gradient(120deg, #f0fdfa, #e0f2fe);
+}
+
+.tour-header span {
+    color: #0891b2;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.tour-header h1 {
+    color: #164e63;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.tour-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.tour-section {
+    padding: 45px 7% 70px;
+}
+
+.tour-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.panorama-wrapper {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+}
+
+#panorama-viewer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#panorama-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #475569;
+    line-height: 1.8;
+}
+
+.tour-controls {
+    margin-top: 22px;
+}
+
+.tour-information {
+    margin-top: 35px;
+    padding: 25px;
+    background: #f0fdfa;
+    border-radius: 12px;
+}
+
+.tour-information h2 {
+    color: #164e63;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.tour-information ul {
+    padding-left: 22px;
+    color: #64748b;
+}
+
+.tour-information li {
+    margin-bottom: 8px;
+}
+
+@media screen and (max-width: 600px) {
+
+    .tour-header h1 {
+        font-size: 28px;
+    }
+
+    .tour-section {
+        padding: 30px 5% 50px;
+    }
+
+    .panorama-wrapper {
+        height: 350px;
+    }
+}
+
+
+/* ===================================
+   HALAMAN QR CODE
+=================================== */
+
+.qr-section {
+    padding: 60px 20px;
+    min-height: 70vh;
+    background: #f8fafc;
+}
+
+.qr-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.qr-header h1 {
+    color: #243b53;
+    margin-bottom: 15px;
+}
+
+.qr-header p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.qr-card {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.qr-card label {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.qr-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.qr-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.qr-card button:hover {
+    background: #1d4ed8;
+}
+
+.qr-card button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.qr-result {
+    margin-top: 30px;
+}
+
+.qr-result h3 {
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    margin: 20px auto;
+}
+
+#qrcode img,
+#qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+#qr-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .qr-section {
+        padding: 40px 15px;
+    }
+
+    .qr-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* ===================================
+   HALAMAN TENTANG
+=================================== */
+
+.about-header {
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.about-header h1 {
+    color: #243b53;
+    margin-bottom: 15px;
+}
+
+.about-header p {
+    color: #64748b;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.about-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.about-content {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.about-content h2 {
+    color: #243b53;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #64748b;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.about-content ul {
+    padding-left: 25px;
+    color: #64748b;
+    line-height: 2;
+}
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.technology-card {
+    background: #f8fafc;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.technology-card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.technology-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+
+    .technology-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-header {
+        padding: 45px 20px;
+    }
+
+}
+
+
+/* ==========================================
+   GALERI FOTO LOKASI KAMPUS (CAROUSEL)
+========================================== */
+
+.gallery-heading {
+    margin-bottom: 25px;
+}
+
+.gallery-heading h2 {
+    color: #164e63;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.gallery-heading p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.location-gallery {
+    margin-bottom: 40px;
+}
+
+
+/* ===== CAROUSEL ===== */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #e2e8f0;
+    box-shadow: 0 10px 30px rgba(15, 41, 56, 0.15);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+}
+
+.carousel-slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+
+/* Tombol panah kiri dan kanan */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(15, 41, 56, 0.45);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+    transition: background 0.3s, transform 0.3s;
+}
+
+.carousel-btn:hover {
+    background: rgba(8, 145, 178, 0.9);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-prev {
+    left: 14px;
+}
+
+.carousel-next {
+    right: 14px;
+}
+
+
+/* Titik indikator */
+.carousel-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: rgba(15, 41, 56, 0.35);
+    z-index: 2;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s;
+}
+
+.carousel-dot.active {
+    width: 26px;
+    background: #ffffff;
+}
+
+.carousel-btn:focus-visible,
+.carousel-dot:focus-visible {
+    outline: 3px solid #67e8f9;
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   MODAL FOTO
+========================================== */
+
+.photo-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.photo-modal.active {
+    display: flex;
+}
+
+.photo-modal img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.photo-modal p {
+    color: #ffffff;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 40px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.close-modal:hover {
+    opacity: 0.7;
+}
+
+
+/* ==========================================
+   RESPONSIVE GALERI
+========================================== */
+
+@media (max-width: 768px) {
+
+    .carousel {
+        border-radius: 12px;
+    }
+
+    .carousel-slide img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .carousel-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .carousel-prev {
+        left: 8px;
+    }
+
+    .carousel-next {
+        right: 8px;
+    }
+
+    .photo-modal img {
+        max-width: 100%;
+    }
+
+    .close-modal {
+        top: 10px;
+        right: 20px;
+    }
+
+}

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virtual Tour Kampus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container">
+
+            <div class="logo">
+                <h2>Virtual Tour Kampus</h2>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="locations.html">Lokasi</a>
+                <a href="tour.html?lokasi=gerbang-kampus" class="active">Virtual Tour</a>
+                <a href="qr.html">QR Code</a>
+                <a href="about.html">Tentang</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HEADER TOUR -->
+    <main>
+
+        <section class="tour-header">
+            <span>JELAJAHI KAMPUS SECARA VIRTUAL</span>
+
+            <h1 id="location-title">Virtual Tour Kampus</h1>
+
+            <p id="location-description">
+                Jelajahi lingkungan kampus melalui foto fasilitas dan lokasi kampus.
+            </p>
+        </section>
+
+        <!-- GALERI FOTO LOKASI -->
+        <section class="tour-section">
+
+            <div class="tour-container">
+
+                <div class="gallery-heading">
+                    <h2>Galeri Foto Lokasi</h2>
+
+                    <p>
+                        Lihat berbagai sudut dan fasilitas dari lokasi kampus ini.
+                        Klik foto untuk melihat ukuran lebih besar.
+                    </p>
+                </div>
+
+                <!-- FOTO AKAN DITAMPILKAN MELALUI JAVASCRIPT -->
+                <div id="location-gallery" class="location-gallery">
+
+                </div>
+
+                <!-- INFORMASI LOKASI -->
+                <div class="tour-information">
+                    <h2>Tentang Lokasi</h2>
+
+                    <p id="location-detail">
+                        Informasi mengenai lokasi kampus akan ditampilkan di sini.
+                    </p>
+                </div>
+
+                <!-- TOMBOL KEMBALI -->
+                <div class="tour-controls">
+                    <a href="locations.html" class="btn-secondary">
+                        ← Kembali ke Daftar Lokasi
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL FOTO -->
+    <div id="photo-modal" class="photo-modal">
+
+        <button id="close-modal" class="close-modal" aria-label="Tutup">
+            &times;
+        </button>
+
+        <img id="modal-image" src="" alt="Foto Lokasi Kampus">
+
+        <p id="modal-caption"></p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            &copy; 2026 Virtual Tour Kampus.
+            Semua Hak Dilindungi.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

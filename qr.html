@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Code Lokasi - Virtual Tour Kampus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Library QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+    <header class="navbar">
+        <div class="container">
+            <h2>Virtual Tour Kampus</h2>
+
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="locations.html">Lokasi</a>
+                <a href="tour.html?lokasi=gerbang-kampus">Virtual Tour</a>
+                <a href="qr.html" class="active">QR Code</a>
+                <a href="about.html">Tentang</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BAGIAN QR CODE -->
+    <section class="qr-section">
+
+        <div class="qr-header">
+            <h1>QR Code Virtual Tour Kampus</h1>
+
+            <p>
+                Pilih lokasi kampus untuk menghasilkan QR Code
+                yang dapat dipindai dan digunakan untuk membuka
+                halaman Virtual Tour sesuai lokasi yang dipilih.
+            </p>
+        </div>
+
+        <div class="qr-card">
+
+            <label for="location-select">
+                Pilih Lokasi Kampus
+            </label>
+
+            <select id="location-select">
+
+                <option value="gerbang-kampus">Gerbang Kampus</option>
+
+                <option value="lobby-utama">Lobby Utama</option>
+
+                <option value="laboratorium-komputer">Laboratorium Komputer</option>
+
+                <option value="gedung-agustinus">Gedung Agustinus</option>
+
+                <option value="ruang-kelas">Ruang Kelas</option>
+
+            </select>
+
+            <button id="generate-qr" class="btn-primary">
+                Buat QR Code
+            </button>
+
+            <div class="qr-result">
+
+                <h3 id="qr-title">QR Code Gerbang Kampus</h3>
+
+                <div id="qrcode"></div>
+
+                <p id="qr-description">
+                    Pindai QR Code untuk membuka halaman lokasi Virtual Tour.
+                </p>
+
+                <button id="download-qr" class="btn-primary" disabled>
+                    Unduh QR Code
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Virtual Tour Kampus. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCRIPT QR CODE -->
+    <script>
+
+        const locationSelect = document.getElementById("location-select");
+        const generateButton = document.getElementById("generate-qr");
+        const downloadButton = document.getElementById("download-qr");
+        const qrContainer = document.getElementById("qrcode");
+        const qrTitle = document.getElementById("qr-title");
+
+        let qrCode = null;
+
+        // Membuat QR Code
+        function generateQRCode() {
+
+            const selectedLocation = locationSelect.value;
+
+            const selectedText =
+                locationSelect.options[locationSelect.selectedIndex].text;
+
+            // Membuat alamat halaman Virtual Tour
+        
+            const tourURL =
+            "http://10.103.239.174:5500/tour.html?lokasi=" +
+             encodeURIComponent(selectedLocation);
+
+            // Menghapus QR Code sebelumnya
+            qrContainer.innerHTML = "";
+
+            qrTitle.textContent = "QR Code " + selectedText;
+
+            downloadButton.disabled = true;
+
+            // Memeriksa apakah library QRCode berhasil dimuat
+            if (typeof QRCode === "undefined") {
+
+                qrTitle.textContent = "QR Code gagal dibuat";
+
+                qrContainer.textContent =
+                    "Library QRCode.js tidak berhasil dimuat. " +
+                    "Periksa koneksi internet.";
+
+                return;
+            }
+
+            // Membuat QR Code baru
+            qrCode = new QRCode(qrContainer, {
+                text: tourURL,
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            downloadButton.disabled = false;
+        }
+
+        // Tombol membuat QR Code
+        generateButton.addEventListener("click", generateQRCode);
+
+        // Tombol mengunduh QR Code
+        downloadButton.addEventListener("click", function() {
+
+            const qrImage = qrContainer.querySelector("img");
+            const qrCanvas = qrContainer.querySelector("canvas");
+
+            let imageURL = "";
+
+            if (qrImage && qrImage.src) {
+
+                imageURL = qrImage.src;
+
+            } else if (qrCanvas) {
+
+                imageURL = qrCanvas.toDataURL("image/png");
+
+            }
+
+            if (imageURL) {
+
+                const downloadLink = document.createElement("a");
+
+                downloadLink.href = imageURL;
+                downloadLink.download =
+                    "QR-" + locationSelect.value + ".png";
+
+                downloadLink.click();
+            }
+
+        });
+
+        // Membuat QR Code pertama kali saat halaman dibuka
+        generateQRCode();
+
+    </script>
+
+</body>
+</html>
